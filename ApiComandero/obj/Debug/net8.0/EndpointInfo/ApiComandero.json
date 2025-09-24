@@ -1,0 +1,266 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "ApiComandero",
+    "version": "1.0"
+  },
+  "paths": {
+    "/guardarParam": {
+      "post": {
+        "tags": [
+          "Comandas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Impre"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Impre"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Impre"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/comandarMensaje": {
+      "post": {
+        "tags": [
+          "Comandas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensXcomanda"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensXcomanda"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensXcomanda"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/comandarMesa": {
+      "post": {
+        "tags": [
+          "Comandas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/comanda"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/comanda"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/comanda"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Impre": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantSaltos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "margen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "anchoHoja": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cantSaltosCut": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MensXcomanda": {
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "idMozo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "nroMesa": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idSectorExped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idImpresora": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "comanda": {
+        "type": "object",
+        "properties": {
+          "nroMesa": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idMozo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreMozo": {
+            "type": "string",
+            "nullable": true
+          },
+          "comensales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "platos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/comandaPlatos"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "comandaGustos": {
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "comandaPlatos": {
+        "type": "object",
+        "properties": {
+          "cant": {
+            "type": "number",
+            "format": "float"
+          },
+          "idTipoConsumo": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string",
+            "nullable": true
+          },
+          "idSectorExped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "impCentralizada": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "obs": {
+            "type": "string",
+            "nullable": true
+          },
+          "tamanio": {
+            "type": "string",
+            "nullable": true
+          },
+          "esEntrada": {
+            "type": "boolean"
+          },
+          "gustos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/comandaGustos"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

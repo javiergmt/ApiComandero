@@ -1,0 +1,90 @@
+{
+  "nroMesa": 1,
+  "idMozo": 1,
+  "nombreMozo": "mozo",
+  "comensales": 2,
+  "fechaHora": "2025-09-24T18:44:51.107Z",
+  "platos": [
+    {
+      "cant": 1,
+      "idTipoConsumo": "CF",
+      "descripcion": "Coca Cola",
+      "idSectorExped": 1,
+      "impCentralizada": 0,
+      "obs": "",
+      "tamanio": "",
+      "esEntrada": false,
+      "gustos": []
+    }
+  ]
+}
+
+------------------------------------------
+
+{
+  "nroMesa": 1,
+  "idMozo": 1,
+  "nombreMozo": "mozo",
+  "comensales": 2,
+  "fechaHora": "2025-09-24T18:44:51.107Z",
+  "platos": [
+    {
+      "cant": 1,
+      "idTipoConsumo": "CF",
+      "descripcion": "Papas Fritas",
+      "idSectorExped": 1,
+      "impCentralizada": 1,
+      "obs": "",
+      "tamanio": "",
+      "esEntrada": true,
+      "gustos": []
+    },
+    {
+      "cant": 1,
+      "idTipoConsumo": "CF",
+      "descripcion": "Medialunas",
+      "idSectorExped": 1,
+      "impCentralizada": 1,
+      "obs": "",
+      "tamanio": "",
+      "esEntrada": false,
+      "gustos": []
+    },
+    {
+      "cant": 1,
+      "idTipoConsumo": "CF",
+      "descripcion": "Cafe Express",
+      "idSectorExped": 2,
+      "impCentralizada": 1,
+      "obs": "",
+      "tamanio": "",
+      "esEntrada": false,
+      "gustos": []
+    },
+    {
+      "cant": 1,
+      "idTipoConsumo": "CV",
+      "descripcion": "Helado",
+      "idSectorExped": 2,
+      "impCentralizada": 1,
+      "obs": "en vasito",
+      "tamanio": "",
+      "esEntrada": false,
+      "gustos": [
+          {"descripcion":"chocolate"},
+          {"descripcion":"frutilla"}
+        ]
+    },
+    {
+      "cant": 1,
+      "idTipoConsumo": "CF",
+      "descripcion": "Pizza 4 quesos",
+      "idSectorExped": 2,
+      "impCentralizada": 1,
+      "obs": "",
+      "tamanio": "Grande",
+      "esEntrada": false,
+      "gustos": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "ContainingType": "ApiComandero.Controllers.Comandas",
+    "Method": "Post",
+    "RelativePath": "comandarMensaje",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "c",
+        "Type": "ApiComandero.Models.Comandas\u002BMensXcomanda",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiComandero.Controllers.Comandas",
+    "Method": "Post",
+    "RelativePath": "comandarMesa",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "c",
+        "Type": "ApiComandero.Models.Comandas\u002Bcomanda",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiComandero.Controllers.Comandas",
+    "Method": "Post",
+    "RelativePath": "guardarParam",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "i",
+        "Type": "ApiComandero.Models.Comandas\u002BImpresoras",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
