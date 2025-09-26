@@ -34,14 +34,46 @@
   {
     "ContainingType": "ApiComandero.Controllers.Comandas",
     "Method": "Post",
-    "RelativePath": "guardarParam",
+    "RelativePath": "comandarPrueba",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "i",
-        "Type": "ApiComandero.Models.Comandas\u002BImpresoras",
+        "Name": "c",
+        "Type": "ApiComandero.Models.Comandas\u002BMensPrueba",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiComandero.Controllers.Comandas",
+    "Method": "Post",
+    "RelativePath": "guardarParamComandas",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p",
+        "Type": "ApiComandero.Models.Comandas\u002BparamComandas",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ApiComandero.Controllers.Comandas",
+    "Method": "Post",
+    "RelativePath": "guardarParamSectExp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "s",
+        "Type": "ApiComandero.Models.Comandas\u002BsectoresExped",
         "IsRequired": true
       }
     ],

@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{7707765A-2FD6-458E-B4A0-7ACE83AAE33E}|ApiComandero\\ApiComandero.csproj|solutionrelative:apicomandero\\controllers\\comandas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{7707765A-2FD6-458E-B4A0-7ACE83AAE33E}|ApiComandero\\ApiComandero.csproj|c:\\dotnetmaui\\apicomandero\\apicomandero\\models\\comandas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7707765A-2FD6-458E-B4A0-7ACE83AAE33E}|ApiComandero\\ApiComandero.csproj|solutionrelative:apicomandero\\models\\comandas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7707765A-2FD6-458E-B4A0-7ACE83AAE33E}|ApiComandero\\ApiComandero.csproj|c:\\dotnetmaui\\apicomandero\\apicomandero\\imprimir.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7707765A-2FD6-458E-B4A0-7ACE83AAE33E}|ApiComandero\\ApiComandero.csproj|solutionrelative:apicomandero\\imprimir.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -22,8 +26,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Comandas.cs",
+              "DocumentMoniker": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Models\\Comandas.cs",
+              "RelativeDocumentMoniker": "ApiComandero\\Models\\Comandas.cs",
+              "ToolTip": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Models\\Comandas.cs",
+              "RelativeToolTip": "ApiComandero\\Models\\Comandas.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA+wBEAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T20:20:25.419Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -32,33 +49,33 @@
               "RelativeDocumentMoniker": "ApiComandero\\Controllers\\Comandas.cs",
               "ToolTip": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Controllers\\Comandas.cs",
               "RelativeToolTip": "ApiComandero\\Controllers\\Comandas.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAqwG4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-23T19:52:57.172Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Imprimir.cs",
               "DocumentMoniker": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Imprimir.cs",
               "RelativeDocumentMoniker": "ApiComandero\\Imprimir.cs",
-              "ToolTip": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Imprimir.cs*",
-              "RelativeToolTip": "ApiComandero\\Imprimir.cs*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Imprimir.cs",
+              "RelativeToolTip": "ApiComandero\\Imprimir.cs",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAAABAAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-23T19:52:08.024Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Program.cs",
               "RelativeDocumentMoniker": "ApiComandero\\Program.cs",
               "ToolTip": "C:\\DotNetMaui\\ApiComandero\\ApiComandero\\Program.cs",
               "RelativeToolTip": "ApiComandero\\Program.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAACUAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-23T19:49:29.188Z"
             }

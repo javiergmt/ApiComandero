@@ -33,3 +33,4 @@ C:\DotNetMaui\ApiComandero\ApiComandero\obj\Debug\net8.0\refint\ApiComandero.dll
 C:\DotNetMaui\ApiComandero\ApiComandero\obj\Debug\net8.0\ApiComandero.pdb
 C:\DotNetMaui\ApiComandero\ApiComandero\obj\Debug\net8.0\ApiComandero.genruntimeconfig.cache
 C:\DotNetMaui\ApiComandero\ApiComandero\obj\Debug\net8.0\ref\ApiComandero.dll
+C:\DotNetMaui\ApiComandero\ApiComandero\obj\Debug\net8.0\ApiComandero.sourcelink.json

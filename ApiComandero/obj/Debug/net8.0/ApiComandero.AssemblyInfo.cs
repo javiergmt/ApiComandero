@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ApiComandero")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+abf7d1849de294f50a5f7e5b42b355cfb142e21b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ApiComandero")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ApiComandero")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

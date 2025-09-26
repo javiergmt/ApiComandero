@@ -1,34 +1,97 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Win32.SafeHandles;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
-using static ApiComandero.Models.Comandas;
+using static ApiComandero.Models.ModelComandas;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ApiComandero
 {
     public class Imprimir
     {
 
-
         [DllImport("kernel32.dll", SetLastError = true)]
         static extern SafeFileHandle CreateFile(string lpFileName, FileAccess dwDesiredAccess,
                       uint dwShareMode, IntPtr lpSecurityAttributes, FileMode dwCreationDisposition,
                                  FileAttributes dwFlagsAndAttributes, IntPtr hTemplateFile);
-        public static void ImprimirMensaje(string impresora, string? descSector, string? descripcion, int nroMesa, string? nombre)
+        public static void ImprimirPrueba(string descripcion, string iP, int cantSaltos, int margen, int anchoHoja, int cantSaltosCut)
         {
-
-            string? iP = "//SERVIDOR/COCINA";
-            int cantSaltos = 0;
+            string margin = new string(' ', margen);
+            SafeFileHandle fileHandle = CreateFile(iP, FileAccess.Write, 0, IntPtr.Zero, FileMode.OpenOrCreate, 0, IntPtr.Zero);
+            if (fileHandle.IsInvalid)
+            {
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+            }
+            using (FileStream fs = new(fileHandle, FileAccess.Write))
+            {
+                Inicializar(fs);
+                Letra_Normal_Normal(fs);
+                ImprimirTexto(fs, margin + "######################################################");
+                Letra_Doble_Alto(fs);
+                ImprimirTexto(fs, margin + "                 PRUEBA DE COMANDERA");
+                Letra_Normal_Normal(fs);
+                ImprimirTexto(fs, margin + "######################################################");
+                ImprimirTexto(fs, margin);
+                ImprimirTexto(fs, margin + descripcion);
+                Letra_Doble_Alto(fs);
+                ImprimirTexto(fs, margin);
+                ImprimirTexto(fs, margin + descripcion);
+                ImprimirTexto(fs, margin);
+                Letra_Normal_Normal(fs);
+                ImprimirTexto(fs, margin + "######################################################");
+                Letra_Doble_Alto(fs);
+                ImprimirTexto(fs, margin + "               FIN PUREBA");
+                Letra_Normal_Normal(fs);
+                ImprimirTexto(fs, margin + "######################################################");
+                SaltarLinea(fs, cantSaltosCut.ToString());
+                Corte_Papel(fs);
+                fs.Dispose();
+            }
+        
+        }
+        public static void ImprimirMensaje(string descripcion, string nombre, int nroMesa, int idSectorExped) 
+        {
+            string descSector="";
+            string iP = "";
+            string margin = "";
             int cantSaltosCut = 0;
-            int margen = 0;
-            string margin = "5";
-            int anchoHoja = 50;
+            
+            try
+            {
+                // Lee las lineas del archivo paramImpre.ini
+                string filePath = Path.Combine(Directory.GetCurrentDirectory(), "paramSectores.ini");
+                string[] sExp = File.ReadAllLines(filePath);
 
+                for (int i = 0; i < sExp.Length; i++)
+                {
 
+                    // Obtengo todos los sectores los recorro y los aplico al filtro
+                    string[] sE = sExp[i].Split(":");
+                    if (idSectorExped == Convert.ToInt32(sE[0]))
+                    {
+                        descSector = sE[1];
+                        iP = sE[4];
+                        cantSaltosCut = Convert.ToInt32(sE[6]);
+                        int margen = Convert.ToInt32(sE[7]);
+                        margin = new string(' ', margen);
+                        break;
+                    }
+                }
+        
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("El archivo no pudo ser leído:");
+                Console.WriteLine(e.Message);
+               
+            }
 
             if (iP != null && iP != "")
             {
                 SafeFileHandle fileHandle = CreateFile(iP, FileAccess.Write, 0, IntPtr.Zero, FileMode.OpenOrCreate, 0, IntPtr.Zero);
-                if (fileHandle.IsInvalid)                {
+                if (fileHandle.IsInvalid)
+                {
 
                     throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
                 }
@@ -72,35 +135,70 @@ namespace ApiComandero
                 return;
             }
 
-            // Tomo los Parametros de comandas
-            string sPar = "1:1:0:xxxx:xxxx:xxxx";
-            string[] sP = sPar.Split(":");
-            int idImpComandaCentral = Convert.ToInt32(sP[0]);
-            int detallarPlatos = Convert.ToInt32(sP[1]);
-            int concatenarGustos = Convert.ToInt32(sP[2]);
-            string? Delim1 = sP[3];
-            string? Delim2 = sP[4];
-            string? Delim3 = sP[5];
+            int idImpComandaCentral = 0;
+            int detallarPlatos = 0;
+            int concatenarGustos = 0;
+            string? Delim1 = "";
+            string? Delim2 = "";
+            string? Delim3 = "";
+            try
+            {
+                // Lee las lineas del archivo paramImpre.ini
+                string filePath = Path.Combine(Directory.GetCurrentDirectory(), "paramSectores.ini");
+                string[] sPar = File.ReadAllLines(filePath);
+                string[] sP = sPar[0].Split(":");
+                idImpComandaCentral = Convert.ToInt32(sPar[0]);
+                detallarPlatos = Convert.ToInt32(sP[1]);
+                concatenarGustos = Convert.ToInt32(sP[2]);
+                Delim1 = sP[3];
+                Delim2 = sP[4];
+                Delim3 = sP[5];
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("El archivo no pudo ser leído:");
+                Console.WriteLine(e.Message);
+            }
 
-            // Obtengo un Array con los sectores y sus impresoras
-            string[] sExp = { "1:Cocina:1:1://SERVIDOR/COCINA:7:7:5:50", "2:Barra:1:2://SERVIDOR/COCINA:7:7:5:50" };
-            string se = "";
-            for (int i = 0; i < sExp.Length; i++)
+            int idSectorExped = 0;
+            string descSector = "";
+            int combinaComandas = 0;
+            int idImpresora = 0;
+            string iP = "";
+            int cantSaltos = 0;
+            int cantSaltosCut = 0;
+            int margen = 0;
+            int anchoHoja = 0;
+            string margin = "";
+            string[] sExp = [];
+            try
+            {
+                // Lee las lineas del archivo paramImpre.ini
+                string filePath = Path.Combine(Directory.GetCurrentDirectory(), "paramSectores.ini");
+                sExp = File.ReadAllLines(filePath);
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("El archivo no pudo ser leído:");
+                Console.WriteLine(e.Message);
+
+            }
+            for (int i = 0; i<sExp.Length; i++)
             {
 
                 // Obtengo todos los sectores los recorro y los aplico al filtro
                 string[] sE = sExp[i].Split(":");
-                int idSectorExped = Convert.ToInt32(sE[0]);
-                string descSector = sE[1];
-                int combinaComandas = Convert.ToInt32(sE[2]);
-                int idImpresora = Convert.ToInt32(sE[3]);
-                string iP = sE[4];
-                int cantSaltos = Convert.ToInt32(sE[5]);
-                int cantSaltosCut = Convert.ToInt32(sE[6]);
-                int margen = Convert.ToInt32(sE[7]);
-                int anchoHoja = Convert.ToInt32(sE[8]);
-                string margin = new string(' ', margen);
-            
+                idSectorExped = Convert.ToInt32(sE[0]);
+                descSector = sE[1];
+                combinaComandas = Convert.ToInt32(sE[2]);
+                idImpresora = Convert.ToInt32(sE[3]);
+                iP = sE[4];
+                cantSaltos = Convert.ToInt32(sE[5]);
+                cantSaltosCut = Convert.ToInt32(sE[6]);
+                margen = Convert.ToInt32(sE[7]);
+                anchoHoja = Convert.ToInt32(sE[8]);
+                margin = new string (' ', margen);
 
                 #region Linq Deffered Query  
                 var entradas = from p in c.platos
@@ -325,16 +423,16 @@ namespace ApiComandero
                     }
                 }
                 string[] sE = sExp[ni].Split(":");
-                int idSectorExped = Convert.ToInt32(sE[0]);
-                string descSector = sE[1];
-                int combinaComandas = Convert.ToInt32(sE[2]);
-                int idImpresora = Convert.ToInt32(sE[3]);
-                string iP = sE[4];
-                int cantSaltos = Convert.ToInt32(sE[5]);
-                int cantSaltosCut = Convert.ToInt32(sE[6]);
-                int margen = Convert.ToInt32(sE[7]);
-                int anchoHoja = Convert.ToInt32(sE[8]);
-                string margin = new string(' ', margen);
+                idSectorExped = Convert.ToInt32(sE[0]);
+                descSector = sE[1];
+                combinaComandas = Convert.ToInt32(sE[2]);
+                idImpresora = Convert.ToInt32(sE[3]);
+                iP = sE[4];
+                cantSaltos = Convert.ToInt32(sE[5]);
+                cantSaltosCut = Convert.ToInt32(sE[6]);
+                margen = Convert.ToInt32(sE[7]);
+                anchoHoja = Convert.ToInt32(sE[8]);
+                margin = new string(' ', margen);
 
                 if (iP != null && iP != "")
                 {
@@ -440,6 +538,244 @@ namespace ApiComandero
 
         }
 
+        public static void ImprimirAceptacion(MesaCerrarMozo? m, string? con)
+        {
+            if (m == null)
+            {
+                return;
+            }
+            int idSectorExped = 0;
+            string descSector = "";
+            int combinaComandas = 0;
+            int idImpresora = 0;
+            string iP = "";
+            int cantSaltos = 0;
+            int cantSaltosCut = 0;
+            int margen = 0;
+            int anchoHoja = 0;
+            string margin = "";
+            string[] sExp = [];
+           
+            CultureInfo culture = new("es-AR");
+            NumberFormatInfo nfi = new CultureInfo("es-AR", false).NumberFormat;
+
+            SqlConnection conPar = new(con);
+            SqlDataReader dataParamCom;
+            string sqlParamCom = "Select * From Parametros";
+            conPar.Open();
+            SqlCommand cmdParamCom = new SqlCommand(sqlParamCom, conPar);
+            dataParamCom = cmdParamCom.ExecuteReader();
+            dataParamCom.Read();
+            string? Leyenda1 = dataParamCom["LeyendaAcep1"].ToString();
+            string? Leyenda2 = dataParamCom["LeyendaAcep2"].ToString();
+            string? Leyenda3 = dataParamCom["LeyendaAcep3"].ToString();
+            string? Leyenda4 = dataParamCom["LeyendaAcep4"].ToString();
+            string? LeyendaPie1 = dataParamCom["LeyendaPie1"].ToString();
+            string? LeyendaPie2 = dataParamCom["LeyendaPie1"].ToString();
+            string? LeyendaPie3 = dataParamCom["LeyendaPie1"].ToString();
+            string? LeyendaPie4 = dataParamCom["LeyendaPie1"].ToString();
+            decimal Propina = dataParamCom["Propina"] != DBNull.Value ? Convert.ToDecimal(dataParamCom["Propina"]) : 0;
+            string? PropinaTxt = dataParamCom["PropinaLeyenda"].ToString();
+            string? PropinaTxt2 = dataParamCom["PropinaLeyenda2"].ToString();
+            bool? PropinaAliasMozo = (bool?)dataParamCom["PropinaAliasMozo"];
+            decimal PorcDesc = dataParamCom["PorcDescPagoEfectivo"] != DBNull.Value ? Convert.ToDecimal(dataParamCom["PorcDescPagoEfectivo"]) : 0;
+            int idImpresora = dataParamCom["idImpresoraTicket"] != DBNull.Value ? Convert.ToInt32(dataParamCom["idImpresoraTicket"]) : 0;
+
+            int ni = -1;
+            // Busco la impresora central
+            for (int i = 0; i < sExp.Length; i++)
+            {
+                string[] sEb = sExp[i].Split(":");
+
+                if (idImpresora == Convert.ToInt32(sEb[3]))
+                {
+                    ni = i;
+                    break;
+                }
+            }
+            string[] sE = sExp[ni].Split(":");
+            idSectorExped = Convert.ToInt32(sE[0]);
+            descSector = sE[1];
+            combinaComandas = Convert.ToInt32(sE[2]);
+            idImpresora = Convert.ToInt32(sE[3]);
+            iP = sE[4];
+            cantSaltos = Convert.ToInt32(sE[5]);
+            cantSaltosCut = Convert.ToInt32(sE[6]);
+            margen = Convert.ToInt32(sE[7]);
+            anchoHoja = Convert.ToInt32(sE[8]);
+            margin = new string(' ', margen);
+
+            
+            string? aliasMozo = "";
+
+            if (iP != null && iP != "")
+            {
+                SafeFileHandle fileHandle = CreateFile(iP, FileAccess.Write, 0, IntPtr.Zero, FileMode.OpenOrCreate, 0, IntPtr.Zero);
+                if (fileHandle.IsInvalid)
+                {
+     
+                    throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                }
+                using (FileStream fs = new(fileHandle, FileAccess.Write))
+                {
+                    Inicializar(fs);
+                    Letra_Normal_Normal(fs);
+
+                    ImprimirCentrado(fs, margin, "<< Aceptacion de Consumo >>", 60);
+                    if (Leyenda1 != "")
+                    {
+                        ImprimirCentrado(fs, margin, Leyenda1, 60);
+                    }
+                    if (Leyenda2 != "")
+                    {
+                        ImprimirCentrado(fs, margin, Leyenda2, 60);
+                    }
+                    if (Leyenda3 != "")
+                    {
+                        ImprimirCentrado(fs, margin, Leyenda3, 60);
+                    }
+                    if (Leyenda4 != "")
+                    {
+                        ImprimirCentrado(fs, margin, Leyenda4, 60);
+                    }
+
+                    decimal pagos = 0;
+                    /*
+                    SqlConnection conPag = new(con);
+                    SqlDataReader dataPag;
+                    // Pagos en mesa
+                    string sqlPag = "select SUM( case when F.tipo = 'NC' then - F.Total else F.total end ) as Pagos " +
+                    " from EN_MESA_PAGOS P " +
+                    " INNER JOIN FACENC F ON(P.TipoComp = F.TIPO and P.NroComp = F.Nro) " +
+                    " Where(P.NroMesa = " + m.nroMesa + ")";
+                    conPag.Open();
+                    SqlCommand cmdPag = new SqlCommand(sqlPag, conPag);
+                    dataPag = cmdPag.ExecuteReader();
+                    dataPag.Read();
+                    try
+                    {
+                        pagos = Convert.ToDecimal(dataPag["Pagos"]);
+                    }
+                    catch (Exception e)
+                    {
+                        pagos = 0;
+                    }
+
+                    conPag.Close();
+                    */
+                    /*
+                   
+                    SqlConnection conDet = new(con);
+                    SqlDataReader dataDetCon;
+                    // Aca deberia hacer inner join con En_Mesa para obtener el nombre del mozo
+                    string sqlDetCon = "Select R.*, M.Nombre,M.NroPager From (Select D.Cant, D.Descripcion, " +
+                        "D.Importe, E.idMozo, E.Fecha, E.NroMesa From EN_MESADET D INNER JOIN EN_MESA E ON E.NroMesa = D.NroMesa " +
+                        " Where D.NroMesa = " + m.nroMesa + ") R " +
+                        "INNER JOIN MOZOS M ON M.idMozo = R.idMozo";
+
+                    conDet.Open();
+                    SqlCommand cmdDetCon = new SqlCommand(sqlDetCon, conDet);
+                    dataDetCon = cmdDetCon.ExecuteReader();
+                    */
+                    bool titulo = true;
+                    decimal total = 0;
+
+                    //while (dataDetCon.Read())
+                    //{
+                        int cant = 1;
+                        string? descripcion = "";
+                        decimal importe = 10;
+                        int idMozo = 1;
+                        string? nombre = "mozo";
+                        aliasMozo = "";
+                        total += importe;
+
+                        if (titulo)
+                        {
+                            titulo = false;
+                            ImprimirTexto(fs, margin + "Fecha:  " + DateTime.Now);
+                            Letra_Doble_Alto(fs);
+                            ImprimirTexto(fs, margin + "Mesa: " + m.nroMesa.ToString());
+                            ImprimirTexto(fs, margin + "Mozo: (" + idMozo.ToString() + ") " + nombre);
+                            ImprimirTexto(fs, margin + "Cliente: CONSUMIDOR FINAL");
+                            ImprimirTexto(fs, margin + "");
+                            Letra_Normal_Normal(fs);
+                            ImprimirTexto(fs, margin + "Cant Descripcion                          Importe ");
+                            ImprimirTexto(fs, margin + "--------------------------------------------------");
+                        }
+
+                        ImprimirTexto(fs, margin + cant.ToString("0.00") + " " + descripcion);
+                        ImprimirTexto(fs, margin + ".................................... $ " + EspaciosIzq(importe.ToString("#.00"), 10));
+
+                    //}
+                    ImprimirTexto(fs, margin + "--------------------------------------------------");
+                    ImprimirTexto(fs, margin + "                           Subtotal: $ " + EspaciosIzq(total.ToString("#.00"), 10));
+                    if (pagos != 0)
+                    {
+                        ImprimirTexto(fs, margin + "                              Pagos: $ " + EspaciosIzq(pagos.ToString("#.00"), 10));
+                        total = total - pagos;
+                    }
+                    else
+                    {
+                        ImprimirTexto(fs, margin + "                            Descuento:       0.00");
+                    }
+                    Letra_Doble_Alto(fs);
+                    ImprimirTexto(fs, margin + "                 TOTAL: $ " + EspaciosIzq(total.ToString("#.00"), 10));
+
+                    if (PorcDesc != 0)
+                    {
+                        string porcDesc = EspaciosIzq(PorcDesc.ToString("#.00"), 10);
+                        ImprimirTexto(fs, margin + "TOTAL PAGO EFVO: ( -" + porcDesc.Trim() + "%): $ " + EspaciosIzq((total - (total * PorcDesc / 100)).ToString("#.00").Trim(), 10));
+                    }
+
+                    if (Propina != 0)
+                    {
+                        ImprimirTexto(fs, margin + PropinaTxt + ' ' + EspaciosIzq(Propina.ToString("#.00"), 10).Trim() + " %");
+                        ImprimirTexto(fs, margin + "TOTAL con Propina $ " + EspaciosIzq((total + (total * Propina / 100)).ToString("#.00").Trim(), 10));
+                        if (PropinaTxt2 != "")
+                        {
+                            ImprimirTexto(fs, margin + PropinaTxt2);
+                        }
+                        if (PropinaAliasMozo == true)
+                        {
+                            ImprimirTexto(fs, margin + "Alias: " + aliasMozo);
+                        }
+
+                    }
+
+                    Letra_Normal_Normal(fs);
+                    ImprimirTexto(fs, margin + "");
+                    if (LeyendaPie1 != "")
+                    {
+                        ImprimirCentrado(fs, margin, LeyendaPie1, 60);
+                    }
+                    if (LeyendaPie2 != "")
+                    {
+                        ImprimirCentrado(fs, margin, LeyendaPie2, 60);
+                    }
+                    if (LeyendaPie3 != "")
+                    {
+                        ImprimirCentrado(fs, margin, LeyendaPie3, 60);
+                    }
+                    if (LeyendaPie4 != "")
+                    {
+                        ImprimirCentrado(fs, margin, LeyendaPie4, 60);
+                    }
+
+                    SaltarLinea(fs, cantSaltosCut.ToString());
+                    Corte_Papel(fs);
+                    fs.Dispose();
+                   
+                }
+              
+            }
+        }
+
+
+
+        // =============================================================================================================================
+        //                                                 Funciones de impresion
+        // =============================================================================================================================
         public static void ImprimirTitulo(FileStream? fs, string? margin, string? sector, string? nroMesa,
             string? nroMozo, string? nombMozo, int comensales, DateTime fechaHora)
 

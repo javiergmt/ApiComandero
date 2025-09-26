@@ -5,7 +5,7 @@
     "version": "1.0"
   },
   "paths": {
-    "/guardarParam": {
+    "/guardarParamSectExp": {
       "post": {
         "tags": [
           "Comandas"
@@ -16,7 +16,7 @@
               "schema": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Impre"
+                  "$ref": "#/components/schemas/sectores"
                 }
               }
             },
@@ -24,7 +24,7 @@
               "schema": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Impre"
+                  "$ref": "#/components/schemas/sectores"
                 }
               }
             },
@@ -32,8 +32,39 @@
               "schema": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Impre"
+                  "$ref": "#/components/schemas/sectores"
                 }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/guardarParamComandas": {
+      "post": {
+        "tags": [
+          "Comandas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/paramComandas"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/paramComandas"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/paramComandas"
               }
             }
           }
@@ -106,22 +137,57 @@
           }
         }
       }
+    },
+    "/comandarPrueba": {
+      "post": {
+        "tags": [
+          "Comandas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensPrueba"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensPrueba"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MensPrueba"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
-      "Impre": {
+      "MensPrueba": {
         "type": "object",
         "properties": {
-          "id": {
+          "descripcion": {
             "type": "string",
             "nullable": true
           },
-          "ip": {
+          "iP": {
             "type": "string",
             "nullable": true
           },
           "cantSaltos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cantSaltosCut": {
             "type": "integer",
             "format": "int32"
           },
@@ -130,10 +196,6 @@
             "format": "int32"
           },
           "anchoHoja": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "cantSaltosCut": {
             "type": "integer",
             "format": "int32"
           }
@@ -147,14 +209,6 @@
             "type": "string",
             "nullable": true
           },
-          "idMozo": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "idUsuario": {
-            "type": "integer",
-            "format": "int32"
-          },
           "nombre": {
             "type": "string",
             "nullable": true
@@ -164,10 +218,6 @@
             "format": "int32"
           },
           "idSectorExped": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "idImpresora": {
             "type": "integer",
             "format": "int32"
           }
@@ -257,6 +307,78 @@
               "$ref": "#/components/schemas/comandaGustos"
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "paramComandas": {
+        "type": "object",
+        "properties": {
+          "idImpresoraComandaCentral": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "concatenarGustos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detallarPlatosEnCombina": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "delimitadorEntrada1": {
+            "type": "string",
+            "nullable": true
+          },
+          "delimitadorEntrada2": {
+            "type": "string",
+            "nullable": true
+          },
+          "delimitadorEntrada3": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "sectores": {
+        "type": "object",
+        "properties": {
+          "idSector": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descSector": {
+            "type": "string",
+            "nullable": true
+          },
+          "combinaComandas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idImpresora": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ip": {
+            "type": "string",
+            "nullable": true
+          },
+          "cantSaltos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cantSaltosCut": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "margen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "anchoHoja": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
